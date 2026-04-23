@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Autores - LibrosApp{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2">Autores</h1>
+    <a href="{% url 'crear_autor' %}" class="btn btn-primary">
+        <i class="bi bi-person-plus"></i> Agregar Autor
+    </a>
+</div>
+
+<div class="glass-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Nacionalidad</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for autor in autores %}
+                <tr>
+                    <td>{{ autor.nombre }}</td>
+                    <td>{{ autor.correo }}</td>
+                    <td>{{ autor.nacionalidad }}</td>
+                    <td>
+                        <a href="{% url 'editar_autor' autor.pk %}" class="btn btn-sm btn-outline-info me-2">Editar</a>
+                        <a href="{% url 'eliminar_autor' autor.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">No hay autores registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

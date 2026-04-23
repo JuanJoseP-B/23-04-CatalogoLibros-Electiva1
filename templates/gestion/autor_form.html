@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} - LibrosApp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass-card">
+            <h1 class="h3 mb-4 text-center">{{ titulo }}</h1>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label text-bright">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                    <div class="text-danger small">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    <a href="{% url 'lista_autores' %}" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling for Django auto-generated fields */
+    input, select, textarea {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #1e293b !important;
+        border-radius: 0.5rem !important;
+        padding: 0.6rem !important;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+        border-color: #059669 !important;
+        box-shadow: 0 0 0 0.25rem rgba(5, 150, 105, 0.1) !important;
+        outline: none;
+    }
+</style>
+{% endblock %}
